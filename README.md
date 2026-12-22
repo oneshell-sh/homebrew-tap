@@ -15,6 +15,8 @@ To build the latest `main` branch instead of the `v0.1.1` release:
 brew install --HEAD oneshell-sh/tap/osh
 ```
 
+For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setup.md).
+
 ## Platform notes
 
 - **Linux x86-64, Linux ARM64, and macOS Apple Silicon:** install the prebuilt `v0.1.1` release archive.
@@ -44,6 +46,6 @@ chsh -s "$SHIM"
 **Important:** revert `chsh` to a system shell **before** running `brew uninstall osh` so your account never points to a removed shell binary:
 
 ```sh
-chsh -s "$(command -v zsh || command -v bash || echo /bin/sh)"
+chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)"
 brew uninstall osh
 ```

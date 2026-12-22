@@ -66,7 +66,7 @@ class Osh < Formula
         "$SHELL" --version
 
       IMPORTANT: revert chsh to a system shell before running `brew uninstall osh`:
-        chsh -s "$(command -v zsh || command -v bash || echo /bin/sh)"
+        chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)"
     EOS
   end
 
