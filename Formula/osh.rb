@@ -1,0 +1,66 @@
+class Osh < Formula
+  desc "Fast drop-in multicall shell for Zsh, Bash, POSIX sh, and dash"
+  homepage "https://oneshell.sh"
+  license any_of: ["MIT", "Apache-2.0"]
+  version "0.1.0"
+
+  head do
+    url "https://github.com/oneshell-sh/osh.git", branch: "main"
+    depends_on "rust" => :build
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.0/osh-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "94b562f5a1bddcd04dbc2a720760a4e0c0c1fa3a68267d4140a7974a83bc88b7"
+    end
+
+    on_arm do
+      url "https://github.com/oneshell-sh/osh/archive/refs/tags/v0.1.0.tar.gz"
+      sha256 "49b34a3d6f728a60151ad8f6713ca3046815ea5d807cce8d6b58b851d6db593a"
+      depends_on "rust" => :build
+    end
+  end
+
+  on_macos do
+    url "https://github.com/oneshell-sh/osh/archive/refs/tags/v0.1.0.tar.gz"
+    sha256 "49b34a3d6f728a60151ad8f6713ca3046815ea5d807cce8d6b58b851d6db593a"
+    depends_on "rust" => :build
+  end
+
+  def install
+    if File.exist?("Cargo.toml")
+      system "cargo", "install", *std_cargo_args(path: "crates/osh")
+    else
+      bin.install "osh"
+    end
+
+    shims = libexec/"osh"
+    shims.mkpath
+    %w[zsh bash rbash sh dash].each do |applet|
+      shims.install_symlink bin/"osh" => applet
+    end
+  end
+
+  def caveats
+    <<~EOS
+      Try osh without changing your default shell:
+        osh zsh
+        osh bash
+
+      To route zsh, bash, rbash, sh, and dash to osh on PATH:
+        export PATH="#{opt_libexec}/osh:$PATH"
+
+      To use osh as your login shell, register a dialect shim (never bare `osh`):
+        echo "#{opt_libexec}/osh/zsh" | sudo tee -a /etc/shells
+        chsh -s "#{opt_libexec}/osh/zsh"
+    EOS
+  end
+
+  test do
+    assert_match "osh", shell_output("#{bin}/osh --version")
+    assert_equal "ok", shell_output("#{bin}/osh zsh -fc 'print -r -- ok'").strip
+    assert_equal "ok", shell_output("#{bin}/osh bash -c 'echo ok'").strip
+    assert_equal "ok", shell_output("#{libexec}/osh/zsh -fc 'print -r -- ok'").strip
+  end
+end
