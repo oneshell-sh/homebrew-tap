@@ -1,5 +1,5 @@
 class Osh < Formula
-  desc "Fast drop-in multicall shell for Zsh, Bash, POSIX sh, and dash"
+  desc "Drop-in multicall shell for Zsh, Bash, POSIX sh, and dash"
   homepage "https://oneshell.sh"
   license any_of: ["MIT", "Apache-2.0"]
   version "0.1.1"
