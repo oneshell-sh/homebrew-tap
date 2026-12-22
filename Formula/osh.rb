@@ -2,7 +2,7 @@ class Osh < Formula
   desc "Fast drop-in multicall shell for Zsh, Bash, POSIX sh, and dash"
   homepage "https://oneshell.sh"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.1.0"
+  version "0.1.1"
 
   head do
     url "https://github.com/oneshell-sh/osh.git", branch: "main"
@@ -11,21 +11,27 @@ class Osh < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.0/osh-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "94b562f5a1bddcd04dbc2a720760a4e0c0c1fa3a68267d4140a7974a83bc88b7"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.1/osh-v0.1.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "a5b9dfc6f22427ae07126267a6c8bfc5ea8248ab9e001a35119a6d17bed90247"
     end
 
     on_arm do
-      url "https://github.com/oneshell-sh/osh/archive/refs/tags/v0.1.0.tar.gz"
-      sha256 "49b34a3d6f728a60151ad8f6713ca3046815ea5d807cce8d6b58b851d6db593a"
-      depends_on "rust" => :build
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.1/osh-v0.1.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "d316f1b7b6d82088ec6e24a7edc595646d5b64674fff3d4786c425a90e2abe1c"
     end
   end
 
   on_macos do
-    url "https://github.com/oneshell-sh/osh/archive/refs/tags/v0.1.0.tar.gz"
-    sha256 "49b34a3d6f728a60151ad8f6713ca3046815ea5d807cce8d6b58b851d6db593a"
-    depends_on "rust" => :build
+    on_arm do
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.1/osh-v0.1.1-aarch64-apple-darwin.tar.gz"
+      sha256 "84506f7026cb590be6f82af2012ebc5b6a3364198fad50225d5f38ee4043f04b"
+    end
+
+    on_intel do
+      url "https://github.com/oneshell-sh/osh/archive/refs/tags/v0.1.1.tar.gz"
+      sha256 "33930d2b116f287bd62054f31b07809b537d8a808d9baf77de1be31de843b522"
+      depends_on "rust" => :build
+    end
   end
 
   def install

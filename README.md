@@ -9,7 +9,7 @@ brew tap oneshell-sh/tap
 brew install osh
 ```
 
-To build the latest `main` branch instead of the `v0.1.0` release:
+To build the latest `main` branch instead of the `v0.1.1` release:
 
 ```sh
 brew install --HEAD oneshell-sh/tap/osh
@@ -17,8 +17,8 @@ brew install --HEAD oneshell-sh/tap/osh
 
 ## Platform notes
 
-- **Linux x86-64:** installs the prebuilt `v0.1.0` release archive.
-- **macOS (Apple Silicon & Intel) and Linux ARM64:** builds from source with Cargo (`rust` build dependency).
+- **Linux x86-64, Linux ARM64, and macOS Apple Silicon:** install the prebuilt `v0.1.1` release archive.
+- **macOS Intel:** builds from source with Cargo (`rust` build dependency).
 
 ## Multicall shims and login shell
 
