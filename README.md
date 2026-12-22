@@ -32,8 +32,18 @@ osh zsh
 export PATH="$(brew --prefix)/opt/osh/libexec/osh:$PATH"
 
 # Set as default login shell (register a dialect shim, never bare osh)
-echo "$(brew --prefix)/opt/osh/libexec/osh/zsh" | sudo tee -a /etc/shells
-chsh -s "$(brew --prefix)/opt/osh/libexec/osh/zsh"
+SHIM="$(brew --prefix)/opt/osh/libexec/osh/zsh"
+"$SHIM" -lic exit
+grep -qxF "$SHIM" /etc/shells || echo "$SHIM" | sudo tee -a /etc/shells
+chsh -s "$SHIM"
+
+# Verify in a new login session (output includes "(osh ...)")
+"$SHELL" --version
 ```
 
-Uninstall with `brew uninstall osh` (and revert `chsh` first if set as your login shell).
+**Important:** revert `chsh` to a system shell **before** running `brew uninstall osh` so your account never points to a removed shell binary:
+
+```sh
+chsh -s "$(command -v zsh || command -v bash || echo /bin/sh)"
+brew uninstall osh
+```

@@ -52,8 +52,15 @@ class Osh < Formula
         export PATH="#{opt_libexec}/osh:$PATH"
 
       To use osh as your login shell, register a dialect shim (never bare `osh`):
-        echo "#{opt_libexec}/osh/zsh" | sudo tee -a /etc/shells
-        chsh -s "#{opt_libexec}/osh/zsh"
+        SHIM="#{opt_libexec}/osh/zsh"
+        "$SHIM" -lic exit
+        grep -qxF "$SHIM" /etc/shells || echo "$SHIM" | sudo tee -a /etc/shells
+        chsh -s "$SHIM"
+        # Verify in a new login session:
+        "$SHELL" --version
+
+      IMPORTANT: revert chsh to a system shell before running `brew uninstall osh`:
+        chsh -s "$(command -v zsh || command -v bash || echo /bin/sh)"
     EOS
   end
 
