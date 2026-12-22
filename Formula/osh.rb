@@ -4,6 +4,10 @@ class Osh < Formula
   license any_of: ["MIT", "Apache-2.0"]
   version "0.1.1"
 
+  conflicts_with "oils-for-unix", because: "both install an `osh` binary"
+  conflicts_with "etsh", because: "both install an `osh` binary"
+  conflicts_with "omake", because: "both install an `osh` binary"
+
   head do
     url "https://github.com/oneshell-sh/osh.git", branch: "main"
     depends_on "rust" => :build
@@ -59,14 +63,18 @@ class Osh < Formula
 
       To use osh as your login shell, register a dialect shim (never bare `osh`):
         SHIM="#{opt_libexec}/osh/zsh"
-        "$SHIM" -lic exit
-        grep -qxF "$SHIM" /etc/shells || echo "$SHIM" | sudo tee -a /etc/shells
-        chsh -s "$SHIM"
+        "$SHIM" -lic exit \
+          && { grep -qxF "$SHIM" /etc/shells || printf '%s\n' "$SHIM" | sudo tee -a /etc/shells >/dev/null; } \
+          && chsh -s "$SHIM"
         # Verify in a new login session:
         "$SHELL" --version
+        # Zsh shim prints (osh 0.1.1); Bash shim prints -osh
+        osh --version
 
-      IMPORTANT: revert chsh to a system shell before running `brew uninstall osh`:
-        chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)"
+      IMPORTANT: revert chsh to your recorded shell (or a system shell) before running `brew uninstall osh`:
+        # chsh -s <recorded-shell>
+        chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)" \
+          && brew uninstall osh
     EOS
   end
 

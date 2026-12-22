@@ -20,8 +20,8 @@ For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setu
 
 | Platform | Install mode |
 | --- | --- |
-| Linux x86-64 | Prebuilt v0.1.1 binary |
-| Linux ARM64 | Prebuilt v0.1.1 binary |
+| Linux x86-64 | Prebuilt v0.1.1 binary (`glibc 2.35+`) |
+| Linux ARM64 | Prebuilt v0.1.1 binary (`glibc 2.35+`) |
 | macOS Apple Silicon | Prebuilt v0.1.1 binary |
 | macOS Intel | Built from source (Cargo) |
 
@@ -53,21 +53,25 @@ Register a dialect shim, never bare `osh`:
 
 ```sh
 SHIM="$(brew --prefix)/opt/osh/libexec/osh/zsh"
-"$SHIM" -lic exit
-grep -qxF "$SHIM" /etc/shells || echo "$SHIM" | sudo tee -a /etc/shells
-chsh -s "$SHIM"
+"$SHIM" -lic exit \
+  && { grep -qxF "$SHIM" /etc/shells || printf '%s\n' "$SHIM" | sudo tee -a /etc/shells >/dev/null; } \
+  && chsh -s "$SHIM"
 
-# Verify in a new login session (output includes "(osh ...)")
+# Verify in a new login session:
 "$SHELL" --version
+# Zsh shim:  zsh 5.9.3 (osh 0.1.1)
+# Bash shim: GNU bash, version 5.3.0(1)-osh
+osh --version
 ```
 
 </details>
 
 ## Uninstall
 
-Revert `chsh` to a system shell **before** running `brew uninstall osh` so your account never points to a removed shell binary:
+Revert `chsh` to your recorded shell (or a system shell) **before** running `brew uninstall osh` so your account never points to a removed shell binary:
 
 ```sh
-chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)"
-brew uninstall osh
+# chsh -s <recorded-shell> && brew uninstall osh
+chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)" \
+  && brew uninstall osh
 ```
