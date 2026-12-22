@@ -1,28 +1,31 @@
 # OneShell Homebrew Tap
 
-Official Homebrew tap for [OneShell (`osh`)](https://oneshell.sh), a fast drop-in multicall shell for Zsh, Bash, POSIX `sh`, and `dash`.
+Homebrew tap for [OneShell (`osh`)](https://oneshell.sh), a drop-in multicall shell for Zsh, Bash, POSIX `sh`, and `dash`.
 
 ## Install
 
 ```sh
-brew tap oneshell-sh/tap
-brew install osh
+brew install oneshell-sh/tap/osh
 ```
 
-To build the latest `main` branch instead of the `v0.1.1` release:
+Or tap first:
 
 ```sh
-brew install --HEAD oneshell-sh/tap/osh
+brew tap oneshell-sh/tap && brew install osh
 ```
 
 For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setup.md).
 
-## Platform notes
+## Platforms
 
-- **Linux x86-64, Linux ARM64, and macOS Apple Silicon:** install the prebuilt `v0.1.1` release archive.
-- **macOS Intel:** builds from source with Cargo (`rust` build dependency).
+| Platform | Install mode |
+| --- | --- |
+| Linux x86-64 | Prebuilt v0.1.1 binary |
+| Linux ARM64 | Prebuilt v0.1.1 binary |
+| macOS Apple Silicon | Prebuilt v0.1.1 binary |
+| macOS Intel | Built from source (Cargo) |
 
-## Multicall shims and login shell
+## Usage
 
 This formula installs `osh` into `$(brew --prefix)/bin/osh` and dialect symlinks (`zsh`, `bash`, `rbash`, `sh`, `dash`) into `$(brew --prefix)/opt/osh/libexec/osh`.
 
@@ -32,8 +35,23 @@ osh zsh
 
 # Route shell names through osh on PATH
 export PATH="$(brew --prefix)/opt/osh/libexec/osh:$PATH"
+```
 
-# Set as default login shell (register a dialect shim, never bare osh)
+<details><summary>Install latest main (--HEAD)</summary>
+
+Requires Rust/Cargo to build from source:
+
+```sh
+brew install --HEAD oneshell-sh/tap/osh
+```
+
+</details>
+
+<details><summary>Use as default login shell (chsh)</summary>
+
+Register a dialect shim, never bare `osh`:
+
+```sh
 SHIM="$(brew --prefix)/opt/osh/libexec/osh/zsh"
 "$SHIM" -lic exit
 grep -qxF "$SHIM" /etc/shells || echo "$SHIM" | sudo tee -a /etc/shells
@@ -43,7 +61,11 @@ chsh -s "$SHIM"
 "$SHELL" --version
 ```
 
-**Important:** revert `chsh` to a system shell **before** running `brew uninstall osh` so your account never points to a removed shell binary:
+</details>
+
+## Uninstall
+
+Revert `chsh` to a system shell **before** running `brew uninstall osh` so your account never points to a removed shell binary:
 
 ```sh
 chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)"
