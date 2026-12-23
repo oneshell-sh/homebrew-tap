@@ -5,13 +5,13 @@ Homebrew tap for [OneShell (`osh`)](https://oneshell.sh), a drop-in multicall sh
 ## Install
 
 ```sh
-brew install oneshell-sh/tap/osh
+brew tap oneshell-sh/tap && brew trust oneshell-sh/tap && brew install osh
 ```
 
-Or tap first:
+Homebrew 6.0+ requires trusting third-party taps first (omit `brew trust` on Homebrew < 6.0). To trust only this formula instead of the whole tap:
 
 ```sh
-brew tap oneshell-sh/tap && brew install osh
+brew trust --formula oneshell-sh/tap/osh && brew install oneshell-sh/tap/osh
 ```
 
 For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setup.md).
@@ -39,10 +39,10 @@ export PATH="$(brew --prefix)/opt/osh/libexec/osh:$PATH"
 
 <details><summary>Install latest main (--HEAD)</summary>
 
-Requires Rust/Cargo to build from source:
+Requires Rust/Cargo to build from source (trust the tap first on Homebrew 6.0+):
 
 ```sh
-brew install --HEAD oneshell-sh/tap/osh
+brew tap oneshell-sh/tap && brew trust oneshell-sh/tap && brew install --HEAD oneshell-sh/tap/osh
 ```
 
 </details>
