@@ -54,27 +54,18 @@ class Osh < Formula
 
   def caveats
     <<~EOS
-      Try osh without changing your default shell:
-        osh zsh
-        osh bash
+      Multicall shims (zsh, bash, rbash, sh, dash) are installed in:
+        #{opt_libexec}/osh
 
-      To route zsh, bash, rbash, sh, and dash to osh on PATH:
+      Try osh without changing your current shell:
+        osh zsh
+
+      Route zsh/bash/sh/dash through osh on PATH (add to ~/.zshrc or ~/.bashrc):
         export PATH="#{opt_libexec}/osh:$PATH"
 
-      To use osh as your login shell, register a dialect shim (never bare `osh`):
-        SHIM="#{opt_libexec}/osh/zsh"
-        "$SHIM" -lic exit \
-          && { grep -qxF "$SHIM" /etc/shells || printf '%s\n' "$SHIM" | sudo tee -a /etc/shells >/dev/null; } \
-          && chsh -s "$SHIM"
-        # Verify in a new login session:
-        "$SHELL" --version
-        # Zsh shim prints (osh 0.1.1); Bash shim prints -osh
-        osh --version
-
-      IMPORTANT: revert chsh to your recorded shell (or a system shell) before running `brew uninstall osh`:
-        # chsh -s <recorded-shell>
-        chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)" \
-          && brew uninstall osh
+      Set as default login shell or roll back safely:
+        https://oneshell.sh/docs#replace-shell
+        (If you switch via chsh, revert chsh before running `brew uninstall osh`.)
     EOS
   end
 
