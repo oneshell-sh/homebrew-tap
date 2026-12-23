@@ -14,16 +14,16 @@ Homebrew 6.0+ requires trusting third-party taps first (omit `brew trust` on Hom
 brew trust --formula oneshell-sh/tap/osh && brew install oneshell-sh/tap/osh
 ```
 
-For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setup.md).
+For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setup.md) and the cross-agent [SKILL.md](https://oneshell.sh/SKILL.md).
 
 ## Platforms
 
 | Platform | Install mode |
 | --- | --- |
-| Linux x86-64 | Prebuilt v0.1.1 binary (`glibc 2.35+`) |
-| Linux ARM64 | Prebuilt v0.1.1 binary (`glibc 2.35+`) |
-| macOS Apple Silicon | Prebuilt v0.1.1 binary |
-| macOS Intel | Built from source (Cargo) |
+| Linux x86-64 | Prebuilt v0.1.2 binary (`glibc 2.28+`) |
+| Linux ARM64 | Prebuilt v0.1.2 binary (`glibc 2.28+`) |
+| macOS Apple Silicon | Prebuilt v0.1.2 binary |
+| macOS Intel | Prebuilt v0.1.2 binary |
 
 ## Usage
 
@@ -47,19 +47,17 @@ brew tap oneshell-sh/tap && brew trust oneshell-sh/tap && brew install --HEAD on
 
 </details>
 
-<details><summary>Use as default login shell (chsh)</summary>
+<details><summary>Use as default login shell (osh login-shell)</summary>
 
-Register a dialect shim, never bare `osh`:
+Use the built-in helper to smoke-test and register a dialect shim (never bare `osh`):
 
 ```sh
-SHIM="$(brew --prefix)/opt/osh/libexec/osh/zsh"
-"$SHIM" -lic exit \
-  && { grep -qxF "$SHIM" /etc/shells || printf '%s\n' "$SHIM" | sudo tee -a /etc/shells >/dev/null; } \
-  && chsh -s "$SHIM"
+osh login-shell set zsh    # or: osh login-shell set bash
+osh login-shell status
 
 # Verify in a new login session:
 "$SHELL" --version
-# Zsh shim:  zsh 5.9.3 (osh 0.1.1)
+# Zsh shim:  zsh 5.9.3 (osh 0.1.2)
 # Bash shim: GNU bash, version 5.3.0(1)-osh
 osh --version
 ```
@@ -68,10 +66,8 @@ osh --version
 
 ## Uninstall
 
-Revert `chsh` to your recorded shell (or a system shell) **before** running `brew uninstall osh` so your account never points to a removed shell binary:
+Revert your login shell **before** running `brew uninstall osh` so your account never points to a removed shell binary:
 
 ```sh
-# chsh -s <recorded-shell> && brew uninstall osh
-chsh -s "$(PATH=/usr/bin:/bin command -v zsh || PATH=/usr/bin:/bin command -v bash || echo /bin/sh)" \
-  && brew uninstall osh
+osh login-shell revert && brew uninstall osh
 ```
