@@ -2,7 +2,9 @@ class Osh < Formula
   desc "Drop-in multicall shell for Zsh, Bash, POSIX sh, and dash"
   homepage "https://oneshell.sh"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.1.2"
+  version "0.1.3"
+
+  conflicts_with "osh-blood", because: "both install an `osh` binary"
 
   conflicts_with "oils-for-unix", because: "both install an `osh` binary"
   conflicts_with "etsh", because: "both install an `osh` binary"
@@ -15,25 +17,25 @@ class Osh < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.2/osh-v0.1.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "754b3c1d83c5bc56e8bd6367b27fa007c8ef21de896ca656f1fab41b9cce7f77"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.3/osh-v0.1.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "0bc8c722a21d0fab2809eea537c939787c79e67d61942c342165dc767b61c674"
     end
 
     on_arm do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.2/osh-v0.1.2-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "fb93a1ae95ac00b71257e65dc4537af1a8beccd2c02841af27cbd7cd9f54a27b"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.3/osh-v0.1.3-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "49dc566273d4934abafa2515447dc419b98694e5d65ad795ac1d54e9608414ff"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.2/osh-v0.1.2-aarch64-apple-darwin.tar.gz"
-      sha256 "4d9dbf3c826463b61afdc6b713a6a5fe10d2b20054604ef0f95b995621647a9f"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.3/osh-v0.1.3-aarch64-apple-darwin.tar.gz"
+      sha256 "a17428be8c0fdc68bb26658b97c842abbac983b423c1062adc83b0dc344ba83b"
     end
 
     on_intel do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.2/osh-v0.1.2-x86_64-apple-darwin.tar.gz"
-      sha256 "1fb2a5f270c90d2cb1de86d02ae164a29996b301e36f96cb6207540626248bca"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.3/osh-v0.1.3-x86_64-apple-darwin.tar.gz"
+      sha256 "15a18eb1d1bca6504c1b8b9949b1cf97c738ff8066f2f552cd2c2623896e28fc"
     end
   end
 

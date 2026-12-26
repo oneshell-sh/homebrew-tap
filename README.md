@@ -20,10 +20,18 @@ For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setu
 
 | Platform | Install mode |
 | --- | --- |
-| Linux x86-64 | Prebuilt v0.1.2 binary (`glibc 2.28+`) |
-| Linux ARM64 | Prebuilt v0.1.2 binary (`glibc 2.28+`) |
-| macOS Apple Silicon | Prebuilt v0.1.2 binary |
-| macOS Intel | Prebuilt v0.1.2 binary |
+| Linux x86-64 | Prebuilt v0.1.3 binary (`glibc 2.28+`) |
+| Linux ARM64 | Prebuilt v0.1.3 binary (`glibc 2.28+`) |
+| macOS Apple Silicon | Prebuilt v0.1.3 binary |
+| macOS Intel | Prebuilt v0.1.3 binary |
+
+## Blood Edition (pre-release)
+
+Drop-in replacement for Rust `osh` built in Blood (`v0.1.0-alpha.1`; Linux x86-64/ARM64 and macOS Apple Silicon). Conflicts with `osh` because both install an `osh` binary, with shims in `$(brew --prefix)/opt/osh-blood/libexec/osh`:
+
+```sh
+brew tap oneshell-sh/tap && brew trust oneshell-sh/tap && brew install osh-blood
+```
 
 ## Usage
 
@@ -57,7 +65,7 @@ osh login-shell status
 
 # Verify in a new login session:
 "$SHELL" --version
-# Zsh shim:  zsh 5.9.3 (osh 0.1.2)
+# Zsh shim:  zsh 5.9.3 (osh 0.1.3)
 # Bash shim: GNU bash, version 5.3.0(1)-osh
 osh --version
 ```
