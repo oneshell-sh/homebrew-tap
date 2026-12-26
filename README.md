@@ -27,7 +27,7 @@ For agent-assisted setup, see the [Agent Setup Runbook](https://oneshell.sh/setu
 
 ## Blood Edition (pre-release)
 
-Drop-in replacement for Rust `osh` built in Blood (`v0.1.0-alpha.1`; Linux x86-64/ARM64 and macOS Apple Silicon). Conflicts with `osh` because both install an `osh` binary, with shims in `$(brew --prefix)/opt/osh-blood/libexec/osh`:
+Experimental alpha rewrite of Rust `osh` built in Blood (`v0.1.0-alpha.2`; Linux x86-64/ARM64 and macOS Apple Silicon; not recommended as a default login shell yet). Conflicts with `osh` because both install an `osh` binary, with shims in `$(brew --prefix)/opt/osh-blood/libexec/osh`:
 
 ```sh
 brew tap oneshell-sh/tap && brew trust oneshell-sh/tap && brew install osh-blood

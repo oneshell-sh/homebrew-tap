@@ -2,7 +2,7 @@ class OshBlood < Formula
   desc "Drop-in multicall shell for Zsh, Bash, POSIX sh, and dash (Blood edition)"
   homepage "https://oneshell.sh/blood"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.1.0-alpha.1"
+  version "0.1.0-alpha.2"
 
   conflicts_with "osh", because: "both install an `osh` binary"
   conflicts_with "oils-for-unix", because: "both install an `osh` binary"
@@ -11,20 +11,20 @@ class OshBlood < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.1/osh-v0.1.0-alpha.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8533f7700a14204e1c49fcd74236c4e2b5375f9a6f78fb8c2cce0a21246d8d01"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.2/osh-v0.1.0-alpha.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "1432964f347a09a497cbcfd7a7c09ad776679bd1de3e7c54e64060623e342a1a"
     end
 
     on_arm do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.1/osh-v0.1.0-alpha.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1c22355ea3fc34c74b4f71b6385766d28e7909df32058f0299c0d702ecfa0928"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.2/osh-v0.1.0-alpha.2-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "09575efa07f192145de44c00c21865e8e6c10c4695c9f731d926eca2e3b23e58"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.1/osh-v0.1.0-alpha.1-aarch64-apple-darwin.tar.gz"
-      sha256 "9e2efbe3838c3109112d8365d9adb1074048d94346e3a4b26579bdb2bcc6eddd"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.2/osh-v0.1.0-alpha.2-aarch64-apple-darwin.tar.gz"
+      sha256 "ff5d829c32252cc82b3fb175b01293c87197defbf5f0df3340b5f2408879a4af"
     end
   end
 
@@ -40,6 +40,9 @@ class OshBlood < Formula
 
   def caveats
     <<~EOS
+      Experimental alpha: do not set osh-blood as your default login shell yet.
+      For daily use or `chsh`, install the stable Rust edition (`brew install osh`).
+
       Multicall shims (zsh, bash, rbash, sh, dash) are installed in:
         #{opt_libexec}/osh
 
@@ -48,11 +51,6 @@ class OshBlood < Formula
 
       Route zsh/bash/sh/dash through osh on PATH (add to ~/.zshrc or ~/.bashrc):
         export PATH="#{opt_libexec}/osh:$PATH"
-
-      Set as default login shell or roll back safely:
-        osh login-shell set zsh
-        osh login-shell revert
-        (Always run `osh login-shell revert` before `brew uninstall osh-blood`.)
     EOS
   end
 
