@@ -2,6 +2,8 @@
 
 Homebrew tap for [OneShell (`osh`)](https://oneshell.sh), a drop-in multicall shell for Zsh, Bash, POSIX `sh`, and `dash`.
 
+[Website](https://oneshell.sh) · [Docs](https://oneshell.sh/docs) · [Benchmarks](https://oneshell.sh/benchmarks) · [Blog](https://oneshell.sh/blog) · [Agent Setup](https://oneshell.sh/setup.md) · [SKILL.md](https://oneshell.sh/SKILL.md)
+
 ## Install
 
 ```sh
