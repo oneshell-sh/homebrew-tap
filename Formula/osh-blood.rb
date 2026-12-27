@@ -2,7 +2,7 @@ class OshBlood < Formula
   desc "Drop-in multicall shell for Zsh, Bash, POSIX sh, and dash (Blood edition)"
   homepage "https://oneshell.sh/blood"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.1.0-alpha.2"
+  version "0.1.0-alpha.3"
 
   conflicts_with "osh", because: "both install an `osh` binary"
   conflicts_with "oils-for-unix", because: "both install an `osh` binary"
@@ -11,20 +11,20 @@ class OshBlood < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.2/osh-v0.1.0-alpha.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1432964f347a09a497cbcfd7a7c09ad776679bd1de3e7c54e64060623e342a1a"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.3/osh-v0.1.0-alpha.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d09e8a118d16f631796dceacfe53bae1d9a4b75bb84a1143e34bd43e287da8e2"
     end
 
     on_arm do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.2/osh-v0.1.0-alpha.2-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "09575efa07f192145de44c00c21865e8e6c10c4695c9f731d926eca2e3b23e58"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.3/osh-v0.1.0-alpha.3-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "c608106afc5925c03871140996c12632c9449ce83c6061aac23bda573b2a6be5"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.2/osh-v0.1.0-alpha.2-aarch64-apple-darwin.tar.gz"
-      sha256 "ff5d829c32252cc82b3fb175b01293c87197defbf5f0df3340b5f2408879a4af"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.3/osh-v0.1.0-alpha.3-aarch64-apple-darwin.tar.gz"
+      sha256 "62f5844ed7a6bdd2f767658f244eb7e824f0cd36e17e8c74197f205e65af17fe"
     end
   end
 
