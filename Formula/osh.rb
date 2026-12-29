@@ -2,7 +2,7 @@ class Osh < Formula
   desc "Drop-in multicall shell for Zsh, Bash, POSIX sh, and dash"
   homepage "https://oneshell.sh"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.1.4"
+  version "0.1.5"
 
   conflicts_with "osh-blood", because: "both install an `osh` binary"
 
@@ -17,25 +17,25 @@ class Osh < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.4/osh-v0.1.4-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7e837892c8faeb7a2bd70237bec25c5f95cfc04224aadc1415b77c8afe570351"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "adaaf6ba37699530fdf67a5d1bcba00a43018d1623ce454a7292cf47e26e1a0d"
     end
 
     on_arm do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.4/osh-v0.1.4-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "571a61107c6430ad10c4d9ecd8701ed58ff7cb2a16d97b475341aea148a9c06b"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "c87fc97617760738516d48fb0197ef9917c247963e07de7dfd81045da8e8809c"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.4/osh-v0.1.4-aarch64-apple-darwin.tar.gz"
-      sha256 "2e4b474b02398a1693fe894de434fb3248fd8c34c43fa5462dae211ddf449f30"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-aarch64-apple-darwin.tar.gz"
+      sha256 "e8a3c71a3894e72db6a8b2e9c01549c57495fcb6b6b95fc5003c72eba6269b2a"
     end
 
     on_intel do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.4/osh-v0.1.4-x86_64-apple-darwin.tar.gz"
-      sha256 "832b6c8e0dad14539e9a39f6c426c0243a90babc3e80e0b30cbabb6397addfc0"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-x86_64-apple-darwin.tar.gz"
+      sha256 "4680a06577e3167f981243df737874a811de710e69e81dc4311e46db8f71ce1f"
     end
   end
 
@@ -60,6 +60,9 @@ class Osh < Formula
 
       Try osh without changing your current shell:
         osh zsh
+
+      Guided setup:
+        osh setup
 
       Route zsh/bash/sh/dash through osh on PATH (add to ~/.zshrc or ~/.bashrc):
         export PATH="#{opt_libexec}/osh:$PATH"
