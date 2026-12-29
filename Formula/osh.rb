@@ -2,7 +2,7 @@ class Osh < Formula
   desc "Drop-in multicall shell for Zsh, Bash, POSIX sh, and dash"
   homepage "https://oneshell.sh"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.1.5"
+  version "0.1.6"
 
   conflicts_with "osh-blood", because: "both install an `osh` binary"
 
@@ -17,25 +17,25 @@ class Osh < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "adaaf6ba37699530fdf67a5d1bcba00a43018d1623ce454a7292cf47e26e1a0d"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.6/osh-v0.1.6-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "968ced76e53332fb63819ed345e9371aca30ac29e8151bf51ee04f838cfe1914"
     end
 
     on_arm do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "c87fc97617760738516d48fb0197ef9917c247963e07de7dfd81045da8e8809c"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.6/osh-v0.1.6-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "436f0a555c7baca58330841cd46122d93218e6e3545543406d6d9ca0d19e976e"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-aarch64-apple-darwin.tar.gz"
-      sha256 "e8a3c71a3894e72db6a8b2e9c01549c57495fcb6b6b95fc5003c72eba6269b2a"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.6/osh-v0.1.6-aarch64-apple-darwin.tar.gz"
+      sha256 "e85afcd8dbcee8dd966904e6d4e587012ace547b939d711cd338d2abded25007"
     end
 
     on_intel do
-      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.5/osh-v0.1.5-x86_64-apple-darwin.tar.gz"
-      sha256 "4680a06577e3167f981243df737874a811de710e69e81dc4311e46db8f71ce1f"
+      url "https://github.com/oneshell-sh/osh/releases/download/v0.1.6/osh-v0.1.6-x86_64-apple-darwin.tar.gz"
+      sha256 "2bb9f6a61d03c92dfbff31aa526297128356e41eb440bb80e58292c3f1be562a"
     end
   end
 
