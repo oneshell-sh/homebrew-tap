@@ -2,7 +2,7 @@ class OshBlood < Formula
   desc "Drop-in multicall shell for Zsh, Bash, POSIX sh, and dash (Blood edition)"
   homepage "https://oneshell.sh/blood"
   license any_of: ["MIT", "Apache-2.0"]
-  version "0.1.0-alpha.3"
+  version "0.1.0-alpha.4"
 
   conflicts_with "osh", because: "both install an `osh` binary"
   conflicts_with "oils-for-unix", because: "both install an `osh` binary"
@@ -11,20 +11,20 @@ class OshBlood < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.3/osh-v0.1.0-alpha.3-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "d09e8a118d16f631796dceacfe53bae1d9a4b75bb84a1143e34bd43e287da8e2"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.4/osh-v0.1.0-alpha.4-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "4dc1f61d4e0c440b117c890d02ed529d9ef600d0ef211a1fc2cb4a08055b8874"
     end
 
     on_arm do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.3/osh-v0.1.0-alpha.3-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "c608106afc5925c03871140996c12632c9449ce83c6061aac23bda573b2a6be5"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.4/osh-v0.1.0-alpha.4-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "525a89399c6af7f5255ec45aed3b946f18672ecbaeca8ec0f8e39f44b74123c7"
     end
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.3/osh-v0.1.0-alpha.3-aarch64-apple-darwin.tar.gz"
-      sha256 "62f5844ed7a6bdd2f767658f244eb7e824f0cd36e17e8c74197f205e65af17fe"
+      url "https://github.com/oneshell-sh/osh-blood/releases/download/v0.1.0-alpha.4/osh-v0.1.0-alpha.4-aarch64-apple-darwin.tar.gz"
+      sha256 "007a1a8e2e5ef9118a2f2519cb691be52839b743c3e5c18ab08d94a308bd3304"
     end
   end
 
@@ -48,6 +48,9 @@ class OshBlood < Formula
 
       Try osh without changing your current shell:
         osh zsh
+
+      Guided setup:
+        osh setup
 
       Route zsh/bash/sh/dash through osh on PATH (add to ~/.zshrc or ~/.bashrc):
         export PATH="#{opt_libexec}/osh:$PATH"
